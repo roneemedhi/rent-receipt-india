@@ -1,0 +1,10 @@
+{
+  "name": "rent-receipt-india",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free monthly HRA rent receipt generator for India.",
+  "scripts": {
+    "test": "node tests/logic.test.js",
+    "start": "python3 -m http.server 8000"
+  }
+}
