@@ -1,40 +1,96 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rent Receipt India, free HRA rent receipts in one minute</title>
 <meta name="description" content="Generate clean monthly rent receipts for HRA claims in India, free. Fill once, print or save as PDF. Your details never leave your browser.">
-<meta property="og:title" content="Rent Receipt India"><meta property="og:description" content="Monthly HRA rent receipts, free, private, printable.">
+<meta property="og:title" content="Rent Receipt India, free HRA rent receipts in one minute">
+<meta property="og:description" content="Monthly HRA rent receipts, free, private, printable.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#173f35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23173f35'/%3E%3Cpath d='M18 14h28v36l-5-4-4 4-5-4-5 4-4-4-5 4z' fill='%23fdf6e3'/%3E%3Cpath d='M25 26h14M25 34h14' stroke='%23c0392b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <script src="https://auth.productbyronee.me/admin-check.js" defer></script>
 <style>
-:root{--bg:#111827;--card:#1f2937;--text:#f9fafb;--muted:#9ca3af;--accent:#f59e0b}
-body.light{--bg:#fffbeb;--card:#fff;--text:#111827;--muted:#6b7280;--accent:#b45309}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
-main{max-width:880px;margin:0 auto;padding:28px 18px 60px}h1{font-size:clamp(28px,5vw,44px);margin:.2em 0}.sub{color:var(--muted);max-width:640px}
-.card{background:var(--card);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 8px 30px rgba(0,0,0,.18)}
-label{display:block;font-weight:600;margin:14px 0 6px}input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--muted);background:transparent;color:var(--text);font-size:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
-button{background:var(--accent);color:#fff;border:0;padding:13px 20px;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;margin:14px 8px 0 0}
-button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
-.receipt{background:#fff;color:#111;border:1px solid #ccc;border-radius:8px;padding:22px;margin:16px 0}
-.receipt h3{margin-top:0}.sig{margin-top:44px;display:flex;justify-content:space-between}.muted{color:var(--muted);font-size:14px}a{color:var(--accent)}
-@media print{body{background:#fff}.noprint{display:none}.receipt{break-inside:avoid}}
+/* Rent Receipt — paper-ledger identity: warm paper, deep green ink, stamp red. Original design. */
+:root{--bg:#f4ecd9;--card:#fffdf4;--text:#173f35;--muted:#5f7168;--accent:#1d6b52;--stamp:#c0392b;--line:#e2d5b8;--field:#fffef9;
+--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+--shadow:0 24px 56px rgba(23,63,53,.15)}
+body.dark{--bg:#0e2420;--card:#17332c;--text:#f4ecd9;--muted:#a9bcb1;--accent:#e9b44c;--line:#2c4f44;--field:#102a25;--shadow:0 24px 56px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--text);line-height:1.6;transition:background .4s,color .4s;
+background:
+ radial-gradient(840px 440px at 90% -8%,rgba(233,180,76,.32),transparent 60%),
+ repeating-linear-gradient(180deg,transparent 0 33px,rgba(29,107,82,.07) 33px 34px),
+ var(--bg)}
+main{max-width:1080px;margin:0 auto;padding:clamp(18px,4vw,44px)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.25rem}
+.logo svg{width:34px;height:34px;fill:none;stroke:var(--accent);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(20px,4vw,52px);align-items:center;padding:clamp(28px,6vh,54px) 0 24px}
+.eyebrow{text-transform:uppercase;letter-spacing:.3em;font-size:.72rem;font-weight:800;color:var(--stamp);margin:0 0 10px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.7rem,7vw,4.8rem);line-height:1;letter-spacing:-.015em;margin:0 0 16px}
+h1 em{color:var(--accent);font-style:italic}
+.sub{color:var(--muted);max-width:36rem;font-size:1.06rem;margin:0}
+.hero-points{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:22px 0 0}
+.hero-points li{font-size:.9rem;font-weight:650;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.hero-points li::before{content:'✓ ';color:var(--accent);font-weight:800}
+.hero-svg{width:100%;height:auto;display:block;filter:drop-shadow(0 28px 42px rgba(23,63,53,.24));animation:lift 8s ease-in-out infinite}
+@keyframes lift{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,32px);margin:18px 0;box-shadow:var(--shadow)}
+label{display:block;font-weight:700;font-size:.94rem;margin:0 0 14px}
+input,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--field);color:var(--text);font:inherit;font-size:16px;margin-top:7px;min-height:50px;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:auto}
+input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(29,107,82,.18);outline:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;background:var(--accent);color:#fffdf4;border:0;padding:13px 24px;border-radius:999px;font:inherit;font-size:1rem;font-weight:800;cursor:pointer;margin:16px 10px 0 0;box-shadow:0 14px 30px rgba(29,107,82,.28);transition:transform .22s,box-shadow .22s}
+body.dark button{color:#173f35}
+button:hover{transform:translateY(-2px)}button:active{transform:scale(.98)}
+button.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none}
+#theme{margin:0;min-height:44px;padding:10px 16px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#summary{margin-top:16px}#summary p{background:rgba(233,180,76,.2);border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:0}
+.receipt{background:#fffdf6;color:#173f35;border:1px solid #d9cba6;border-radius:6px;padding:26px;margin:16px 0;box-shadow:0 16px 40px rgba(23,63,53,.14);position:relative;
+background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(29,107,82,.06) 31px 32px)}
+.receipt::before{content:'RECEIVED';position:absolute;top:20px;right:22px;color:var(--stamp);border:2.5px solid var(--stamp);border-radius:6px;padding:3px 10px;font-weight:800;letter-spacing:.18em;font-size:.72rem;transform:rotate(6deg);opacity:.75}
+.receipt h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin:0 0 10px;padding-right:120px}
+.sig{margin-top:48px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.muted{color:var(--muted);font-size:.92rem}a{color:var(--accent);font-weight:650}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero-art{max-width:480px}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}button{width:100%;margin-right:0}#theme{width:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}.noprint{display:none!important}.receipt{break-inside:avoid;box-shadow:none}main{padding:0}}
 </style></head><body><main>
-<div class="noprint"><button class="ghost" id="theme">Dark / light</button>
-<h1>Rent Receipt India</h1>
+<div class="noprint">
+<header class="topbar"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg>Rent Receipt</span><button class="ghost" id="theme" aria-label="Toggle dark light theme">Dark / light</button></header>
+<section class="hero"><div class="hero-copy"><p class="eyebrow">HRA proof · Free · Private</p>
+<h1>Rent receipts,<br><em>sorted in a minute.</em></h1>
 <p class="sub">HRA proof season, sorted. Fill your details once, get a clean receipt for every month, print or save as PDF for your employer. Free, no sign-up, and your details never leave this browser tab.</p>
+<ul class="hero-points"><li>Every month at once</li><li>Print or save PDF</li><li>Nothing uploaded</li></ul></div>
+<div class="hero-art" aria-hidden="true">
+<svg class="hero-svg" viewBox="0 0 520 400" role="img" aria-label="Stamped rent receipt and house key illustration">
+<defs><linearGradient id="rrPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="1" stop-color="#f7ecd2"/></linearGradient></defs>
+<rect x="118" y="40" width="268" height="322" rx="14" fill="url(#rrPaper)"/>
+<path d="M118 348l22 16 22-16 22 16 23-16 22 16 22-16 23 16 22-16 22 16 22-16 22 16 24-16v14H118z" fill="#e9dcc0"/>
+<rect x="148" y="72" width="150" height="18" rx="9" fill="#173f35"/>
+<g fill="#cdbd97"><rect x="148" y="112" width="208" height="11" rx="5.5"/><rect x="148" y="138" width="178" height="11" rx="5.5"/><rect x="148" y="164" width="196" height="11" rx="5.5"/><rect x="148" y="190" width="150" height="11" rx="5.5"/></g>
+<text x="148" y="262" font-size="40" font-weight="700" fill="#1d6b52" font-family="Georgia,serif">₹25,000</text>
+<path d="M148 282h120" stroke="#173f35" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 8"/>
+<g transform="rotate(8 316 104)"><rect x="262" y="82" width="108" height="42" rx="8" fill="none" stroke="#c0392b" stroke-width="4"/><text x="316" y="110" text-anchor="middle" font-size="17" font-weight="800" letter-spacing="2" fill="#c0392b" font-family="system-ui,sans-serif">RECEIVED</text></g>
+<g stroke="#c98a12" stroke-width="9" fill="none" stroke-linecap="round"><circle cx="428" cy="252" r="34"/><path d="M404 278l-52 52M372 310l20 4M388 294l20 4"/></g>
+<path d="M64 300l44-40 44 40v52H84v-34H64z" fill="#173f35"/><rect x="98" y="318" width="20" height="34" rx="4" fill="#e9b44c"/>
+</svg></div></section>
 <section class="card"><div class="grid">
-<div><label for="tenant">Tenant name</label><input id="tenant" autocomplete="off" placeholder="Your full name"></div>
-<div><label for="landlord">Landlord name</label><input id="landlord" autocomplete="off" placeholder="Landlord full name"></div>
-<div><label for="rent">Monthly rent (₹)</label><input type="number" id="rent" placeholder="e.g. 25000" min="0"></div>
-<div><label for="mode">Payment mode</label><input id="mode" value="Bank transfer"></div>
-<div><label for="start">From month</label><input type="month" id="start"></div>
-<div><label for="end">To month</label><input type="month" id="end"></div>
-</div><label for="addr">Property address</label><textarea id="addr" rows="2" placeholder="Flat, street, city, PIN"></textarea>
+<div><label for="tenant">Tenant name<input id="tenant" autocomplete="off" placeholder="Your full name"></label></div>
+<div><label for="landlord">Landlord name<input id="landlord" autocomplete="off" placeholder="Landlord full name"></label></div>
+<div><label for="rent">Monthly rent (₹)<input type="number" id="rent" placeholder="e.g. 25000" min="0"></label></div>
+<div><label for="mode">Payment mode<input id="mode" value="Bank transfer"></label></div>
+<div><label for="start">From month<input type="month" id="start"></label></div>
+<div><label for="end">To month<input type="month" id="end"></label></div>
+</div><label for="addr">Property address<textarea id="addr" rows="2" placeholder="Flat, street, city, PIN"></textarea></label>
 <button id="gen">Generate receipts</button><button class="ghost" onclick="window.print()">Print / save PDF</button>
 <div id="summary" aria-live="polite"></div></section></div>
 <div id="out"></div>
 <p class="muted noprint">Receipts must reflect rent actually paid, signed by your landlord. If annual rent exceeds ₹1,00,000, employers generally ask for the landlord PAN for HRA claims. This tool is not tax advice. Full executive portfolio: <a href="https://productbyronee.me">productbyronee.me</a></p>
 </main><script src="src/logic.js"></script><script>
 const $=id=>document.getElementById(id);
-$('theme').onclick=()=>document.body.classList.toggle('light');
+$('theme').onclick=()=>document.body.classList.toggle('dark');
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('gen').onclick=()=>{
  const r=RentReceiptLogic.receipts({rent:$('rent').value,start:$('start').value,end:$('end').value});
