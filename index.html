@@ -98,4 +98,5 @@ $('gen').onclick=()=>{
  $('summary').innerHTML='<p><b>'+r.receipts.length+' receipts</b>, total '+RentReceiptLogic.inr(r.total)+(r.landlordPanNeeded?'. Annual rent crosses ₹1,00,000, keep the landlord PAN ready for your employer.':'')+'</p>';
  $('out').innerHTML=r.receipts.map(x=>'<article class="receipt"><h3>Rent Receipt, '+esc(x.label)+'</h3><p>Received '+RentReceiptLogic.inr(x.amount)+' from <b>'+esc($('tenant').value||'Tenant')+'</b> towards rent for the month of '+esc(x.label)+' for the property at '+esc($('addr').value||'the address above')+', paid via '+esc($('mode').value||'bank transfer')+'.</p><div class="sig"><span>Landlord: '+esc($('landlord').value||'________')+'</span><span>Signature: ____________</span></div></article>').join('');
 };
-</script></body></html>
+</script><footer class="rm-footer" style="padding:28px 16px 34px;text-align:center;font-size:.88rem;line-height:1.6;opacity:.85;border-top:1px solid rgba(127,127,127,.25);margin-top:48px">© Ronee Medhi · <a href="https://productbyronee.me/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LinkedIn</a></footer>
+</body></html>
