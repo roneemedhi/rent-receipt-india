@@ -7,6 +7,8 @@ Free HRA rent receipt generator for India, for monthly rent receipts.
 
 ![Rent Receipt India HRA rent receipt generator form and preview](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Overview
 
 Free HRA rent receipt generator for India, for monthly rent receipts.
