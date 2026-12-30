@@ -4,4 +4,5 @@ assert.strictEqual(r.receipts.length,12);assert.strictEqual(r.total,300000);asse
 assert.strictEqual(R.receipts({rent:5000,start:'2026-01',end:'2026-03'}).landlordPanNeeded,false);
 assert.strictEqual(R.receipts({rent:1000,start:'2026-05',end:'2026-01'}).receipts.length,0);
 assert.strictEqual(R.inr(100000),'₹1,00,000');
+const themeHtml=require('fs').readFileSync(__dirname+'/../index.html','utf8');assert.ok(themeHtml.includes('id="theme-a11y-fix"'));assert.ok(themeHtml.includes('aria-pressed'));
 console.log('rent receipt tests passed');
