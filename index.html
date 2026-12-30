@@ -56,7 +56,11 @@ background-image:repeating-linear-gradient(180deg,transparent 0 31px,rgba(29,107
 @media(max-width:640px){.grid{grid-template-columns:1fr}button{width:100%;margin-right:0}#theme{width:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{background:#fff}.noprint{display:none!important}.receipt{break-inside:avoid;box-shadow:none}main{padding:0}}
-</style><style>/*responsive-basics*/html,body{overflow-x:clip}img,video,canvas,svg{max-width:100%}</style></head><body><main>
+</style><style>/*responsive-basics*/html,body{overflow-x:clip}img,video,canvas,svg{max-width:100%}</style>
+<style id="theme-a11y-fix">/* Theme contrast fixes, 30 Dec 2026 */input::placeholder,textarea::placeholder{color:var(--muted,var(--mut,#5b6478));opacity:1}
+body.dark button.ghost{color:var(--accent)}
+</style>
+</head><body><main>
 <div class="noprint">
 <header class="topbar"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.6L14 21l-2-1.6L10 21l-2-1.6L6 21z"/><path d="M9 8h6M9 12h6"/></svg>Rent Receipt</span><button class="ghost" id="theme" aria-label="Toggle dark light theme">Dark / light</button></header>
 <section class="hero"><div class="hero-copy"><p class="eyebrow">HRA proof · Free · Private</p>
@@ -99,4 +103,32 @@ $('gen').onclick=()=>{
  $('out').innerHTML=r.receipts.map(x=>'<article class="receipt"><h3>Rent Receipt, '+esc(x.label)+'</h3><p>Received '+RentReceiptLogic.inr(x.amount)+' from <b>'+esc($('tenant').value||'Tenant')+'</b> towards rent for the month of '+esc(x.label)+' for the property at '+esc($('addr').value||'the address above')+', paid via '+esc($('mode').value||'bank transfer')+'.</p><div class="sig"><span>Landlord: '+esc($('landlord').value||'________')+'</span><span>Signature: ____________</span></div></article>').join('');
 };
 </script><footer class="rm-footer" style="padding:28px 16px 34px;text-align:center;font-size:.88rem;line-height:1.6;opacity:.85;border-top:1px solid rgba(127,127,127,.25);margin-top:48px">© Ronee Medhi · <a href="https://productbyronee.me/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">productbyronee.me</a> · <a href="https://www.linkedin.com/in/roneemedhi/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LinkedIn</a></footer>
+
+<script>
+/* Theme toggle accessibility: expose pressed state (pressed = dark theme active). */
+(function(){
+  var btn=null,tries=0;
+  var timer=setInterval(function(){
+    btn=document.querySelector('#themeBtn,#themeToggle,#theme,.themeBtn,.rail-theme,[aria-label*="theme" i]');
+    if(btn||++tries>40){clearInterval(timer);if(btn)init();}
+  },250);
+  function init(){
+  function isDark(){
+    var h=document.documentElement;
+    if(h.getAttribute('data-theme'))return h.getAttribute('data-theme')==='dark';
+    if(document.body.classList.contains('dark'))return true;
+    if(document.body.classList.contains('light'))return false;
+    var m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);
+    if(!m)return false;
+    var lum=(0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255;
+    return lum<0.35;
+  }
+  function sync(){var b=document.querySelector('#themeBtn,#themeToggle,#theme,.themeBtn,.rail-theme,[aria-label*="theme" i]')||btn;if(b)b.setAttribute('aria-pressed',isDark()?'true':'false');}
+  sync();
+  btn.addEventListener('click',function(){setTimeout(sync,60);});
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','data-theme']});
+  }
+})();
+</script>
 </body></html>
