@@ -1,0 +1,14 @@
+import assert from "node:assert";
+import { createRequire } from "node:module";
+const R = createRequire(import.meta.url)("../src/logic.js");
+assert.equal(R.clampRent(2000000), 1000000);
+assert.equal(R.clampRent(-5), 0);
+assert.equal(R.clampRent("nope"), 0);
+const big = R.receipts({ rent: 2000000, start: "2026-01", end: "2030-12" });
+assert.equal(big.receipts.length, 36);
+assert.equal(big.receipts[0].amount, 1000000);
+assert.ok(big.notes.length >= 2, "limits explained, not silent");
+assert.ok(Number.isFinite(big.total));
+assert.equal(R.receipts(null).receipts.length, 0);
+assert.ok(!/NaN|Infinity/.test(JSON.stringify(big)));
+console.log("rent-receipt-india edge tests passed");
